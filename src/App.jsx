@@ -24,6 +24,7 @@ export default function App() {
       company: company.trim(),
       role: role.trim(),
       status: "Applied",
+      notes: "",
       date: new Date().toLocaleDateString(),
     };
     setJobs([job, ...jobs]);
@@ -33,6 +34,9 @@ export default function App() {
 
   const updateStatus = (id, status) =>
     setJobs(jobs.map((j) => (j.id === id ? { ...j, status } : j)));
+
+  const updateNotes = (id, notes) =>
+    setJobs(jobs.map((j) => (j.id === id ? { ...j, notes } : j)));
 
   const removeJob = (id) => setJobs(jobs.filter((j) => j.id !== id));
 
@@ -92,6 +96,12 @@ export default function App() {
               ✕
             </button>
           </div>
+          <textarea
+            className="notes"
+            placeholder="Notes (contact, link, interview date...)"
+            value={job.notes || ""}
+            onChange={(e) => updateNotes(job.id, e.target.value)}
+          />
         </div>
       ))}
     </div>
